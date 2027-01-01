@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiSkills – Digital Literacy Training</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1c2433; --muted:#5b6679; --brand:#2f5bea; --brand-d:#2347c0;
+    --ok:#1f9d63; --bad:#d64545; --line:#e3e8f1; --soft:#eaf0ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#2f5bea,#5b3fd1);color:#fff;padding:20px 16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-size:1.4rem;font-weight:800;letter-spacing:.3px}
+  .logo span{opacity:.8;font-weight:500;font-size:.9rem;display:block}
+  .overall{min-width:220px}
+  .bar{height:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:#7dffb4;transition:width .4s}
+  .overall small{display:block;margin-top:4px;font-size:.8rem}
+  nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+  nav button{border:0;background:none;padding:10px 14px;border-radius:8px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  nav button.active{background:var(--soft);color:var(--brand)}
+  nav button:hover{color:var(--brand)}
+  main{padding:24px 0 60px}
+  section{display:none}
+  section.active{display:block}
+  h1{font-size:1.7rem;margin:0 0 6px}
+  h2{font-size:1.3rem;margin:0 0 8px}
+  p.lead{color:var(--muted);margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+  .card .ico{font-size:1.8rem}
+  .card h3{margin:8px 0 4px;font-size:1.05rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+  .mini{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .mini>i{display:block;height:100%;background:var(--ok);width:0}
+  .btn{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--brand-d)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .tag{display:inline-block;font-size:.75rem;background:var(--soft);color:var(--brand);padding:2px 9px;border-radius:99px;font-weight:700}
+  .tag.done{background:#e0f6ec;color:var(--ok)}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+  .lesson ul{padding-left:20px}
+  .tip{background:#fff8e1;border-left:4px solid #f2b40c;padding:10px 14px;border-radius:6px;margin:14px 0}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:11px 14px;border-radius:9px;margin:8px 0;font:inherit;cursor:pointer}
+  .opt:hover{border-color:var(--brand)}
+  .opt.right{background:#e0f6ec;border-color:var(--ok)}
+  .opt.wrong{background:#fde8e8;border-color:var(--bad)}
+  .fb{margin-top:8px;font-size:.92rem;color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pwd input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:8px 0}
+  .meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+  .meter>i{display:block;height:100%;width:0;transition:all .3s}
+  .checks li{list-style:none;margin:3px 0;color:var(--muted)}
+  .checks li.ok{color:var(--ok);font-weight:600}
+  .checks{padding-left:0}
+  .phish{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fafbff;margin:10px 0;font-size:.93rem}
+  .phish b{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem}
+  .cert{text-align:center;border:3px double var(--brand);border-radius:14px;padding:34px 18px;background:#fff}
+  .cert h2{font-size:1.6rem;color:var(--brand)}
+  .cert .name{font-size:1.5rem;font-weight:700;margin:10px 0}
+  input.nm{padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;min-width:220px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+  @media print{header,nav,.noprint,footer{display:none}section{display:none}#certificate{display:block}}
+
+  .video-panel{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#f7f9ff}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#111}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-note{font-size:.88rem;color:var(--muted);margin-bottom:0}
+  .video-note a{color:var(--brand);font-weight:600}
+  @media(max-width:600px){.video-panel{padding:12px}}
+  .auth-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#edf2ff,#f8f5ff)}
+  .auth-card{width:min(100%,480px);background:#fff;padding:30px;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 55px #243b7520}
+  .auth-card h1{margin-bottom:8px}.auth-card input{width:100%;padding:13px;margin:7px 0 14px;border:1px solid var(--line);border-radius:9px;font:inherit}
+  .auth-card label{font-weight:650}.auth-switch{margin-top:16px;color:var(--muted)}.auth-switch button{border:0;background:none;color:var(--brand);font:inherit;font-weight:700;cursor:pointer}
+  #appShell{display:none}.welcome-mark{font-size:2.2rem}.auth-error{color:var(--bad);min-height:22px}.dash-welcome{background:linear-gradient(120deg,#eaf0ff,#f5efff);border-radius:16px;padding:22px;margin:12px 0}
+  .module-hours{font-size:.82rem;color:var(--muted);font-weight:600}
+  @media print{body{background:#fff}#appShell{display:block!important}#certificate{display:block!important}.cert{margin:20px auto;max-width:850px;min-height:480px;display:flex;flex-direction:column;justify-content:center}}
+</style>
+</head>
+<body>
+<style>
+  /* New public landing page; existing learner dashboard styles and markup remain unchanged. */
+  .public-site{min-height:100vh;background:#f7f9ff;color:#17233b}
+  .public-nav{background:#fff;border-bottom:1px solid #e5eaf4;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:10}
+  .public-brand{font-size:1.35rem;font-weight:850;color:#2f5bea}.public-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.public-links a{color:#526078;text-decoration:none;font-weight:650}
+  .public-hero{padding:76px 6% 66px;background:radial-gradient(circle at 80% 20%,#dcdcff 0,transparent 30%),linear-gradient(125deg,#101c45,#263f91 62%,#5b3fd1);color:#fff}
+  .public-hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.public-hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;margin:12px 0 18px;max-width:700px}.public-hero p{font-size:1.08rem;color:#e0e7ff;max-width:650px}.public-pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff16;border-radius:99px;padding:7px 13px;font-size:.85rem;font-weight:700}
+  .public-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.public-btn{display:inline-block;border:0;border-radius:10px;padding:13px 20px;background:#fff;color:#2446b9;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}.public-btn.alt{background:#6ee7b7;color:#12352d}.public-preview{background:#fff;color:#17233b;padding:23px;border-radius:20px;box-shadow:0 22px 65px #050d2c66;transform:rotate(1deg)}.preview-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8edf5;padding-bottom:12px}.preview-stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.preview-stat div{background:#f1f4ff;border-radius:12px;padding:14px}.preview-stat b{display:block;font-size:1.5rem;color:#3158d7}.preview-progress{height:9px;border-radius:9px;background:#e4e9f5;margin-top:8px;overflow:hidden}.preview-progress i{display:block;width:68%;height:100%;background:#20b879}
+  .public-section{max-width:1120px;margin:auto;padding:55px 24px}.public-section h2{text-align:center;font-size:2rem;margin-bottom:8px}.public-sub{text-align:center;color:#66738a;margin:0 auto 28px;max-width:700px}.public-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.public-card{background:#fff;border:1px solid #e5eaf4;border-radius:16px;padding:22px;box-shadow:0 5px 20px #1a2a5010}.public-card .big{font-size:2rem}.public-card h3{margin:10px 0 6px}.public-card p{color:#657188;margin:0}.public-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.public-step{padding:20px;border-radius:14px;background:#edf2ff}.public-step strong{display:block;color:#3158d7;font-size:1.2rem;margin-bottom:7px}.public-cta{text-align:center;background:#eaf0ff;border-radius:20px;padding:38px 20px}.public-footer{text-align:center;padding:25px;color:#748098;background:#fff;border-top:1px solid #e5eaf4}
+  @media(max-width:760px){.public-hero-inner{grid-template-columns:1fr}.public-preview{transform:none}.public-cards,.public-steps{grid-template-columns:1fr}.public-links a:not(.public-btn){display:none}.public-hero{padding-top:50px}}
+</style>
+<div id="landingScreen" class="public-site">
+  <div class="public-nav"><div class="public-brand">🎓 DigiSkills</div><div class="public-links"><a href="#publicFeatures">Features</a><a href="#publicModules">Learning areas</a><button class="public-btn" onclick="openAuth('login')">Login</button><button class="public-btn alt" onclick="openAuth('signup')">Register free</button></div></div>
+  <section class="public-hero"><div class="public-hero-inner"><div><span class="public-pill">DIGITAL LITERACY • LEARN • PRACTISE • GROW</span><h1>Build the digital skills you need for tomorrow.</h1><p>DigiSkills is a guided digital literacy learning platform. Learn computer basics, stay safe online, practise useful skills and track your learning journey from one personal dashboard.</p><div class="public-actions"><button class="public-btn alt" onclick="openAuth('signup')">Get started — Register</button><button class="public-btn" onclick="openAuth('login')">I already have an account</button></div></div>
+  <div class="public-preview"><div class="preview-top"><b>📘 Your learning space</b><span class="tag done">Learner view</span></div><p style="color:#657188;margin:12px 0 4px">Learning progress</p><div class="preview-progress"><i></i></div><div class="preview-stat"><div><b>06</b><small>Learning modules</small></div><div><b>01 hr</b><small>Guided learning</small></div><div><b>01</b><small>Practice lab</small></div><div><b>🎓</b><small>Certificate path</small></div></div><p style="font-size:.85rem;color:#657188;margin:15px 0 0">Sign in to access your saved progress and learning dashboard.</p></div></div></section>
+  <section id="publicFeatures" class="public-section"><h2>Everything to learn with confidence</h2><p class="public-sub">A simple learning journey that combines short lessons, practical activities and progress tracking.</p><div class="public-cards">
+    <article class="public-card"><div class="big">📚</div><h3>Guided learning modules</h3><p>Explore six beginner-friendly modules covering essential computer and digital literacy concepts.</p></article>
+    <article class="public-card"><div class="big">🧪</div><h3>Hands-on practice</h3><p>Use interactive activities to check password strength, identify phishing messages and learn shortcuts.</p></article>
+    <article class="public-card"><div class="big">📈</div><h3>Personal progress</h3><p>Track completed modules with your learner account and continue learning when you return.</p></article>
+    <article class="public-card"><div class="big">📝</div><h3>Knowledge check</h3><p>Test your understanding with a final quiz and review the topics you have learned.</p></article>
+    <article class="public-card"><div class="big">🎓</div><h3>Completion certificate</h3><p>Complete all six learning modules to unlock your personalised certificate.</p></article>
+    <article class="public-card"><div class="big">🔐</div><h3>Secure learner account</h3><p>Register with your email and password. Your account keeps your learning progress available.</p></article>
+  </div></section>
+  <section id="publicModules" class="public-section" style="padding-top:10px"><h2>What you will explore</h2><p class="public-sub">Build a strong foundation for using digital devices, online services and the internet safely.</p><div class="public-steps"><div class="public-step"><strong>01 · Understand</strong>Learn computer and device basics, software, files and everyday digital concepts.</div><div class="public-step"><strong>02 · Stay safe</strong>Understand online safety, passwords, privacy and how to recognise suspicious messages.</div><div class="public-step"><strong>03 · Apply & improve</strong>Practise your skills, complete the quiz and work towards your certificate.</div></div></section>
+  <section class="public-section"><div class="public-cta"><h2>Start your digital learning journey</h2><p class="public-sub">Create a free learner account to open your DigiSkills dashboard.</p><button class="public-btn" style="background:#2f5bea;color:white" onclick="openAuth('signup')">Create learner account →</button></div></section>
+  <div class="public-footer">DigiSkills · Digital Literacy Training Application</div>
+</div>
+<div id="authScreen" class="auth-shell" style="display:none">
+  <div class="auth-card">
+    <div class="welcome-mark">🎓 DigiSkills</div>
+    <h1 id="authTitle">Welcome to Digital Literacy Training</h1>
+    <p class="lead" id="authIntro">Create your learner account or sign in to open your personal learning dashboard.</p>
+    <form id="authForm">
+      <div id="authNameWrap"><label for="authName">Full name</label><input id="authName" autocomplete="name" placeholder="Enter your full name"></div>
+      <label for="authEmail">Email address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      <label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+      <button class="btn" id="authSubmit" type="submit" style="width:100%">Create account</button>
+      <div class="auth-error" id="authError" role="alert"></div>
+    </form>
+    <div class="auth-switch" id="authSwitch">Already registered? <button type="button" onclick="setAuthMode('login')">Login</button></div>
+  </div>
+</div>
+<div id="appShell">
+<header>
+  <div class="wrap">
+    <div class="logo">DigiSkills<span>Digital Literacy Training Application</span></div>
+    <div class="overall">
+      <div class="bar"><i id="overallBar"></i></div>
+      <small id="overallTxt">0% complete</small>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="wrap" id="nav">
+    <button data-t="home" class="active">🏠 Home</button>
+    <button data-t="modules">📚 Modules</button>
+    <button data-t="tools">🛠 Practice Lab</button>
+    <button data-t="quiz">📝 Final Quiz</button>
+    <button data-t="certificate">🎓 Certificate</button>
+    <button type="button" onclick="logout()">↪ Logout</button>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h1 id="dashboardGreeting">Welcome to your DigiSkills Dashboard 👋</h1>
+  <p class="lead">Your personal learning dashboard. Continue your modules, watch lesson videos, practise and earn your completion certificate.</p>
+  <div class="dash-welcome"><b>Your learning journey</b><p style="margin:5px 0 0">Complete all six modules to automatically generate your personalised certificate.</p></div>
+  <div class="grid">
+    <div class="card"><div class="ico">⏱</div><h3>Learn at your pace</h3><p>Six short modules, about 10 minutes each. Progress is saved on this device.</p></div>
+    <div class="card"><div class="ico">🧪</div><h3>Practice, don't just read</h3><p>Try the password checker and spot the phishing message in the Practice Lab.</p></div>
+    <div class="card"><div class="ico">🎓</div><h3>Earn a certificate</h3><p>Complete all six learning modules to automatically unlock your personalised certificate.</p></div>
+  </div>
+  <div class="row"><button class="btn" onclick="show('modules')">Start learning →</button></div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <h1>Learning Modules</h1>
+  <p class="lead">Each module has its own lesson and related video. Complete all six modules to earn your certificate. Estimated time: 10 minutes each.</p>
+  <div class="grid" id="modGrid"></div>
+  <div id="lessonView"></div>
+</section>
+
+<!-- PRACTICE LAB -->
+<section id="tools">
+  <h1>Practice Lab</h1>
+  <p class="lead">Hands-on exercises. Nothing you type here leaves your device.</p>
+
+  <div class="lesson pwd">
+    <h2>🔐 Password Strength Checker</h2>
+    <p>Type a sample password (don't use a real one) to see how strong it is.</p>
+    <input type="text" id="pw" placeholder="Try: Tr33!House-Moon42" autocomplete="off">
+    <div class="meter"><i id="pwBar"></i></div>
+    <p id="pwLabel" style="font-weight:700;margin:8px 0"></p>
+    <ul class="checks" id="pwChecks">
+      <li data-k="len">At least 12 characters</li>
+      <li data-k="up">Uppercase letter</li>
+      <li data-k="lo">Lowercase letter</li>
+      <li data-k="num">A number</li>
+      <li data-k="sym">A symbol (! @ # …)</li>
+    </ul>
+    <div class="tip">💡 A long passphrase of random words (like <i>"purple-tiger-bakes-bread"</i>) is easier to remember and harder to crack.</div>
+  </div>
+
+  <div class="lesson">
+    <h2>🎣 Spot the Phishing Message</h2>
+    <p>Which of these messages is a scam?</p>
+    <div id="phishBox"></div>
+  </div>
+
+  <div class="lesson">
+    <h2>⌨️ Handy Keyboard Shortcuts</h2>
+    <table>
+      <tr><th>Action</th><th>Windows / Linux</th><th>Mac</th></tr>
+      <tr><td>Copy</td><td>Ctrl + C</td><td>⌘ + C</td></tr>
+      <tr><td>Paste</td><td>Ctrl + V</td><td>⌘ + V</td></tr>
+      <tr><td>Undo</td><td>Ctrl + Z</td><td>⌘ + Z</td></tr>
+      <tr><td>Find on page</td><td>Ctrl + F</td><td>⌘ + F</td></tr>
+      <tr><td>New browser tab</td><td>Ctrl + T</td><td>⌘ + T</td></tr>
+      <tr><td>Screenshot</td><td>Win + Shift + S</td><td>⌘ + Shift + 4</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h1>Final Quiz</h1>
+  <p class="lead">Optional knowledge check: answer these questions to test what you learned. Your certificate is unlocked by completing all six modules.</p>
+  <div id="quizBox"></div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="certificate">
+  <h1>Your Certificate</h1>
+  <div id="certLocked" class="lesson">
+    <p>🔒 Complete all six modules to unlock your certificate.</p>
+    <button class="btn" onclick="show('quiz')">Go to quiz</button>
+  </div>
+  <div id="certUnlocked" style="display:none">
+    <div class="row noprint" style="margin-bottom:14px">
+      <input class="nm" id="certName" placeholder="Enter your full name">
+      <button class="btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+    </div>
+    <div class="cert">
+      <h2>Certificate of Completion</h2>
+      <p>This is to certify that</p>
+      <div class="name" id="certNameOut">Your Name</div>
+      <p>has successfully completed all six modules of the<br><b>Digital Literacy Training Program</b><br>with a total guided learning duration of <b>1 hour</b>.</p>
+      <p>Certificate ID: <b id="certScore"></b></p>
+      <p id="certDate" style="color:var(--muted)"></p>
+    </div>
+  </div>
+</section>
+
+</div></main>
+<footer>DigiSkills · Digital Literacy Training · Learner progress is saved to your account</footer>
+</div><!-- appShell -->
+
+<script>
+const MODULES = [
+  {id:"basics",ico:"💻",title:"Computer & Device Basics",desc:"Hardware, software, files and folders.",
+   body:`<h2>Computer & Device Basics</h2>
+   <p>A device has <b>hardware</b> (the parts you can touch) and <b>software</b> (programs and apps).</p>
+   <ul><li><b>Operating system</b> – Windows, macOS, Android or iOS runs your device.</li>
+   <li><b>Files & folders</b> – Files hold your work; folders keep them organised.</li>
+   <li><b>Updates</b> – Install them regularly; they fix bugs and security holes.</li>
+   <li><b>Backups</b> – Keep a copy of important files on a cloud service or external drive.</li></ul>
+   <div class="tip">💡 Give files clear names, like <i>Rent-Receipt-Nov-2026.pdf</i>, not <i>scan0012.pdf</i>.</div>`},
+  {id:"internet",ico:"🌐",title:"Using the Internet & Browsers",desc:"Browsing, searching and spotting reliable sources.",
+   body:`<h2>Using the Internet & Browsers</h2>
+   <ul><li>A <b>browser</b> (Chrome, Edge, Safari, Firefox) is the app you use to visit websites.</li>
+   <li>The <b>address bar</b> shows the site you're on. Look for the padlock and <b>https://</b>.</li>
+   <li><b>Searching</b>: use specific keywords, and use quotes for exact phrases.</li>
+   <li><b>Judge sources</b>: Who wrote it? When? Do other trusted sites agree?</li></ul>
+   <div class="tip">💡 Ads can appear at the top of search results. Check the label before clicking.</div>`},
+  {id:"email",ico:"✉️",title:"Email & Online Communication",desc:"Writing, attachments and good etiquette.",
+   body:`<h2>Email & Online Communication</h2>
+   <ul><li>Use a clear <b>subject line</b> that tells the reader what the email is about.</li>
+   <li><b>To</b> = main recipients, <b>Cc</b> = for information, <b>Bcc</b> = hidden recipients.</li>
+   <li>Open attachments only from people you trust and expect.</li>
+   <li>Be polite and brief. Avoid ALL CAPS, which reads as shouting.</li>
+   <li>Video calls: mute when not speaking and check your camera background.</li></ul>`},
+  {id:"security",ico:"🛡",title:"Online Safety & Security",desc:"Passwords, 2-step verification and phishing.",
+   body:`<h2>Online Safety & Security</h2>
+   <ul><li><b>Strong passwords</b>: long, unique for every account. Use a password manager.</li>
+   <li><b>Two-step verification (2FA)</b>: a second code protects you even if a password leaks.</li>
+   <li><b>Phishing</b>: fake messages that pressure you to click a link or share details. Warning signs are urgency, spelling errors, odd sender addresses and requests for OTPs or PINs.</li>
+   <li><b>Never share</b> OTPs, PINs or passwords with anyone, including "bank staff".</li>
+   <li>Avoid banking on public Wi-Fi.</li></ul>
+   <div class="tip">⚠️ If a message feels urgent, stop. Contact the company using the number on its official website.</div>`},
+  {id:"social",ico:"📱",title:"Social Media & Digital Footprint",desc:"Privacy settings and responsible posting.",
+   body:`<h2>Social Media & Digital Footprint</h2>
+   <ul><li>Everything you post can leave a lasting <b>digital footprint</b>.</li>
+   <li>Review your <b>privacy settings</b> and choose who can see your posts.</li>
+   <li>Don't post your address, travel dates or ID documents.</li>
+   <li>Check news before sharing. Misinformation spreads fast.</li>
+   <li>Report and block harassment. You don't have to put up with it.</li></ul>`},
+  {id:"services",ico:"🏛",title:"Digital Services & Online Payments",desc:"E-governance, UPI, shopping and forms.",
+   body:`<h2>Digital Services & Online Payments</h2>
+   <ul><li>Use <b>official government portals</b> for services, and check the web address carefully.</li>
+   <li><b>UPI / mobile payments</b>: you only enter your PIN to <i>send</i> money, never to receive it.</li>
+   <li><b>Online shopping</b>: buy from trusted sellers, read reviews and keep order receipts.</li>
+   <li>Use <b>cloud storage</b> and <b>DigiLocker-style</b> apps to keep documents handy and safe.</li>
+   <li>Check your bank statements regularly and report unknown transactions at once.</li></ul>`}
+];
+
+const QUIZ = [
+  {q:"Which web address is the safest sign for a login page?",o:["http://bank-login.example","https://www.yourbank.example","www.yourbank.example.verify-now.biz","bit.ly/bank123"],a:1,e:"https:// plus the real domain name is the safest sign. Watch for extra words after the real domain."},
+  {q:"What makes a password strong?",o:["Your birthday","The word 'password1'","Long, unique and hard to guess","Same one everywhere"],a:2,e:"Long and unique passwords, ideally from a password manager, resist guessing and reuse attacks."},
+  {q:"Someone calls claiming to be from your bank and asks for your OTP. You should:",o:["Share it quickly","Hang up and call the bank's official number","Share half of it","Send it by SMS"],a:1,e:"Banks never ask for OTPs. Hang up and call the official number."},
+  {q:"What does two-step verification (2FA) add?",o:["Faster internet","A second proof of identity","More storage","Free apps"],a:1,e:"2FA adds a second check, so a stolen password alone isn't enough."},
+  {q:"In UPI, when do you enter your PIN?",o:["To receive money","To send money","To check news","Never"],a:1,e:"You enter the PIN only to send money. If someone asks you to enter it to 'receive', it's a scam."},
+  {q:"Which keyboard shortcut copies selected text on Windows?",o:["Ctrl + V","Ctrl + C","Ctrl + Z","Ctrl + P"],a:1,e:"Ctrl + C copies and Ctrl + V pastes."},
+  {q:"Which is a common phishing warning sign?",o:["Message from a known friend","Calm tone and no links","Urgent threat to close your account","Correct spelling"],a:2,e:"Urgency and threats are designed to make you act before thinking."},
+  {q:"Why should you install software updates?",o:["They remove your files","They fix bugs and security holes","They slow the device","They aren't needed"],a:1,e:"Updates patch known security problems and improve stability."},
+  {q:"Which info is best NOT to post publicly?",o:["A favourite book","Your home address and travel dates","A recipe","A photo of a sunset"],a:1,e:"Address and travel plans can be misused by strangers."},
+  {q:"Bcc in an email is used to:",o:["Hide other recipients from each other","Attach a file","Mark as urgent","Delete the email"],a:0,e:"Bcc recipients are hidden from the other recipients."}
+];
+
+const PHISH = [
+  {from:"alerts@secure-bank-verify.co",text:"URGENT: Your account will be BLOCKED in 2 hours. Click here and enter your card PIN and OTP to keep it active.",scam:true,why:"Urgency, a suspicious sender domain and a request for PIN and OTP are all red flags."},
+  {from:"no-reply@yourbank.example",text:"Your statement for October is ready. Log in to the official app or website to view it. We will never ask for your PIN or OTP.",scam:false,why:"No pressure, no link asking for secrets, and it tells you to use the official app."},
+  {from:"prize@lucky-winner-claim.biz",text:"Congratulations! You won ₹50,00,000. Pay a ₹2,000 processing fee to claim.",scam:true,why:"Real prizes never ask you to pay a fee first."}
+];
+
+const $ = s => document.querySelector(s);
+let state = {done:{}, score:null, name:""};
+try{ const s = localStorage.getItem("digiskills"); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){}
+function save(){ try{ localStorage.setItem("digiskills", JSON.stringify(state)); }catch(e){} }
+
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("active", s.id===id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active", b.dataset.t===id));
+  if(id==="certificate") renderCert();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+function progress(){
+  const n = MODULES.filter(m=>state.done[m.id]).length;
+  const pct = Math.round(n/MODULES.length*100);
+  $("#overallBar").style.width = pct+"%";
+  $("#overallTxt").textContent = pct+"% complete ("+n+" of "+MODULES.length+" modules)";
+}
+
+function renderModules(){
+  $("#modGrid").innerHTML = MODULES.map((m,i)=>`
+    <div class="card">
+      <div class="ico">${m.ico}</div>
+      <div class="module-hours">⏱ Estimated duration: 10 minutes</div>
+      <span class="tag ${state.done[m.id]?'done':''}">${state.done[m.id]?'✓ Completed':'Module '+(i+1)}</span>
+      <h3>${m.title}</h3><p>${m.desc}</p>
+      <div class="mini"><i style="width:${state.done[m.id]?100:0}%"></i></div>
+      <button class="btn" onclick="openLesson('${m.id}')">${state.done[m.id]?'Review':'Start'}</button>
+    </div>`).join("");
+  progress();
+}
+
+const VIDEO_MAP = {
+  basics: {id:"y2kg3MOk1sY", title:"Computer & Technology Basics"},
+  internet: {id:"y2kg3MOk1sY", title:"Computer and Internet Basics"},
+  email: {id:"O2Tf4H9-YoQ", title:"Gmail Tutorial for Beginners"},
+  security: {id:"aO858HyFbKI", title:"Internet Safety Tips"},
+  social: {id:"aO858HyFbKI", title:"Online Safety and Privacy"},
+  services: {id:"lpb6GVKgdQA", title:"Staying Safe while Banking Online"}
+};
+function openLesson(id){
+  const m = MODULES.find(x=>x.id===id), idx = MODULES.indexOf(m);
+  const video = VIDEO_MAP[id];
+  $("#lessonView").innerHTML = `<div class="lesson" id="lessonCard">
+    <div class="video-panel"><h3>▶ Watch this lesson first</h3><p>${video.title} · YouTube</p>
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${video.id}?rel=0" title="${video.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="video-note">Video playback needs an internet connection. If embedding is blocked, <a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener">open the video on YouTube</a>.</p></div>
+    ${m.body}
+    <div class="row">
+      <button class="btn ghost" onclick="closeLesson()">← Back</button>
+      <button class="btn" onclick="complete('${id}')">${state.done[id]?'Completed ✓':'Mark as complete'}</button>
+      ${idx<MODULES.length-1?`<button class="btn ghost" onclick="openLesson('${MODULES[idx+1].id}')">Next module →</button>`:''}
+    </div></div>`;
+  $("#lessonCard").scrollIntoView({behavior:"smooth"});
+}
+function closeLesson(){ $("#lessonView").innerHTML=""; }
+function complete(id){
+  state.done[id]=true;
+  const allDone = MODULES.every(m=>state.done[m.id]);
+  if(allDone){ state.certificateIssued=true; state.issuedAt=state.issuedAt||new Date().toISOString(); }
+  save(); syncProgress(); renderModules(); openLesson(id);
+  if(allDone){ setTimeout(()=>alert('Congratulations! All six modules are complete. Your DigiSkills certificate is now generated.'),100); }
+}
+
+/* Password checker */
+$("#pw").addEventListener("input", e=>{
+  const v = e.target.value;
+  const t = {len:v.length>=12, up:/[A-Z]/.test(v), lo:/[a-z]/.test(v), num:/\d/.test(v), sym:/[^A-Za-z0-9]/.test(v)};
+  let score = Object.values(t).filter(Boolean).length;
+  document.querySelectorAll("#pwChecks li").forEach(li=>li.classList.toggle("ok", t[li.dataset.k]));
+  const bar=$("#pwBar"), lab=$("#pwLabel");
+  if(!v){bar.style.width="0";lab.textContent="";return;}
+  const levels=[["Very weak","#d64545"],["Very weak","#d64545"],["Weak","#e8833a"],["Fair","#f2b40c"],["Good","#7ac143"],["Strong","#1f9d63"]];
+  bar.style.width=(score/5*100)+"%"; bar.style.background=levels[score][1];
+  lab.textContent=levels[score][0]; lab.style.color=levels[score][1];
+});
+
+/* Phishing */
+function renderPhish(){
+  $("#phishBox").innerHTML = PHISH.map((p,i)=>`
+    <div class="phish"><b>From: ${p.from}</b>${p.text}
+      <div class="row">
+        <button class="btn ghost" onclick="phish(${i},true)">🚩 Scam</button>
+        <button class="btn ghost" onclick="phish(${i},false)">✅ Safe</button>
+      </div><div class="fb" id="pf${i}"></div></div>`).join("");
+}
+function phish(i,guess){
+  const p=PHISH[i], ok = guess===p.scam;
+  const el=$("#pf"+i);
+  el.innerHTML = (ok?"✅ Correct! ":"❌ Not quite. ")+"This is "+(p.scam?"a scam":"legitimate")+". "+p.why;
+  el.style.color = ok?"var(--ok)":"var(--bad)";
+}
+
+/* Quiz */
+let answers = {};
+function renderQuiz(){
+  answers = {};
+  $("#quizBox").innerHTML = QUIZ.map((q,i)=>`
+    <div class="lesson"><b>${i+1}. ${q.q}</b>
+      ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join("")}
+      <div class="fb" id="qf${i}"></div></div>`).join("") +
+    `<div class="row"><button class="btn" id="submitQ">Submit quiz</button></div><div id="qResult"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const q=+b.dataset.q; if($("#qResult").dataset.done) return;
+    answers[q]=+b.dataset.o;
+    document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.style.outline="");
+    b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("right"));
+    b.classList.add("right"); b.classList.remove("wrong");
+    b.style.background="var(--soft)"; b.style.borderColor="var(--brand)";
+    b.parentElement.querySelectorAll(".opt").forEach(x=>{ if(x!==b){x.style.background="";x.style.borderColor="";} });
+    b.classList.remove("right");
+  });
+  $("#submitQ").onclick = submitQuiz;
+}
+function submitQuiz(){
+  if(Object.keys(answers).length<QUIZ.length){ $("#qResult").innerHTML='<div class="tip">Please answer all questions before submitting.</div>'; return; }
+  let correct=0;
+  QUIZ.forEach((q,i)=>{
+    const opts=document.querySelectorAll(`.opt[data-q="${i}"]`);
+    opts.forEach((b,j)=>{ b.style.background="";b.style.borderColor="";
+      if(j===q.a) b.classList.add("right");
+      else if(j===answers[i]) b.classList.add("wrong"); });
+    if(answers[i]===q.a) correct++;
+    $("#qf"+i).textContent = (answers[i]===q.a?"✅ ":"❌ ")+q.e;
+  });
+  const pct=Math.round(correct/QUIZ.length*100), pass=pct>=70;
+  if(pass){ state.score = Math.max(state.score||0, pct); save(); }
+  const r=$("#qResult"); r.dataset.done="1";
+  r.innerHTML = `<div class="lesson"><h2>${pass?'🎉 You passed!':'Keep practicing'}</h2>
+    <p>You scored <b>${correct}/${QUIZ.length} (${pct}%)</b>. ${pass?'Good work! Your quiz result has been recorded. Complete all six modules to unlock your certificate.':'Review the modules and try again when you are ready.'}</p>
+    <div class="row">${'<button class="btn" onclick="show(\'modules\')">Continue modules</button>'}
+    <button class="btn ghost" onclick="renderQuiz();window.scrollTo(0,0)">Retake quiz</button></div></div>`;
+  r.scrollIntoView({behavior:"smooth"});
+}
+
+/* Certificate */
+function renderCert(){
+  const ok = MODULES.every(m=>state.done[m.id]);
+  $("#certLocked").style.display = ok?"none":"block";
+  $("#certUnlocked").style.display = ok?"block":"none";
+  if(!ok) return;
+  const issued = state.issuedAt ? new Date(state.issuedAt) : new Date();
+  $("#certName").value = state.name||currentUser?.name||"";
+  $("#certNameOut").textContent = state.name||currentUser?.name||"Your Name";
+  $("#certScore").textContent = "6 of 6 modules completed";
+  $("#certDate").textContent = "Issued on "+issued.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+" · Total learning time: 1 hour";
+}
+$("#certName").addEventListener("input",e=>{
+  state.name=e.target.value.trim(); save(); syncProgress();
+  $("#certNameOut").textContent = state.name||"Your Name";
+});
+
+let currentUser = null;
+let authMode = 'signup';
+function openAuth(mode){ $('#landingScreen').style.display='none'; $('#authScreen').style.display='grid'; setAuthMode(mode); window.scrollTo(0,0); }
+function setAuthMode(mode){
+  authMode=mode;
+  const signup=mode==='signup';
+  $('#authTitle').textContent=signup?'Create your DigiSkills account':'Login to DigiSkills';
+  $('#authIntro').textContent=signup?'Register once to save your learning progress and certificate.':'Sign in to continue your learning journey.';
+  $('#authNameWrap').style.display=signup?'block':'none';
+  $('#authName').required=signup;
+  $('#authSubmit').textContent=signup?'Create account':'Login';
+  $('#authSwitch').innerHTML=signup?'Already registered? <button type="button" onclick="setAuthMode(\'login\')">Login</button>':'New learner? <button type="button" onclick="setAuthMode(\'signup\')">Create account</button>';
+  $('#authError').textContent='';
+}
+async function api(url,options={}){
+  const response=await fetch(url,{headers:{'Content-Type':'application/json'},...options});
+  const data=await response.json(); if(!response.ok) throw new Error(data.error||'Request failed'); return data;
+}
+async function syncProgress(){
+  if(!currentUser)return;
+  try{await api('/api/progress',{method:'POST',body:JSON.stringify({progress:state})});}catch(e){console.warn('Progress sync failed',e);}
+}
+async function enterApp(user,progressData){
+  currentUser=user; state=Object.assign({done:{},score:null,name:user.name},progressData||{}); state.name=state.name||user.name;
+  localStorage.setItem('digiskills',JSON.stringify(state));
+  $('#landingScreen').style.display='none'; $('#authScreen').style.display='none'; $('#appShell').style.display='block';
+  $('#dashboardGreeting').textContent='Welcome, '+user.name+' 👋';
+  renderModules(); renderCert(); show('home');
+}
+$('#authForm').addEventListener('submit',async e=>{
+  e.preventDefault(); $('#authError').textContent='Please wait…';
+  const payload={name:$('#authName').value.trim(),email:$('#authEmail').value.trim(),password:$('#authPassword').value};
+  try{
+    const data=await api(authMode==='signup'?'/api/signup':'/api/login',{method:'POST',body:JSON.stringify(payload)});
+    await enterApp(data.user,data.progress);
+  }catch(err){$('#authError').textContent=err.message;}
+});
+async function logout(){try{await api('/api/logout',{method:'POST',body:'{}'});}catch(e){} currentUser=null;$('#appShell').style.display='none';$('#authScreen').style.display='none';$('#landingScreen').style.display='block';$('#authPassword').value='';setAuthMode('login');window.scrollTo(0,0);}
+async function boot(){
+  renderModules();renderPhish();renderQuiz();
+  try{const data=await api('/api/me'); if(data.user) await enterApp(data.user,data.progress); else { $('#landingScreen').style.display='block'; $('#authScreen').style.display='none'; setAuthMode('signup'); }}
+  catch(e){$('#landingScreen').style.display='block';$('#authScreen').style.display='none';setAuthMode('signup');}
+}
+boot();
+</script>
+</body>
+</html>

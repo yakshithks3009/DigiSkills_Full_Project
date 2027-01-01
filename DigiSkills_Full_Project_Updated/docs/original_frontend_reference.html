@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiSkills – Digital Literacy Training</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1c2433; --muted:#5b6679; --brand:#2f5bea; --brand-d:#2347c0;
+    --ok:#1f9d63; --bad:#d64545; --line:#e3e8f1; --soft:#eaf0ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#2f5bea,#5b3fd1);color:#fff;padding:20px 16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-size:1.4rem;font-weight:800;letter-spacing:.3px}
+  .logo span{opacity:.8;font-weight:500;font-size:.9rem;display:block}
+  .overall{min-width:220px}
+  .bar{height:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:#7dffb4;transition:width .4s}
+  .overall small{display:block;margin-top:4px;font-size:.8rem}
+  nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+  nav button{border:0;background:none;padding:10px 14px;border-radius:8px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+  nav button.active{background:var(--soft);color:var(--brand)}
+  nav button:hover{color:var(--brand)}
+  main{padding:24px 0 60px}
+  section{display:none}
+  section.active{display:block}
+  h1{font-size:1.7rem;margin:0 0 6px}
+  h2{font-size:1.3rem;margin:0 0 8px}
+  p.lead{color:var(--muted);margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+  .card .ico{font-size:1.8rem}
+  .card h3{margin:8px 0 4px;font-size:1.05rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+  .mini{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .mini>i{display:block;height:100%;background:var(--ok);width:0}
+  .btn{background:var(--brand);color:#fff;border:0;padding:10px 16px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+  .btn:hover{background:var(--brand-d)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .tag{display:inline-block;font-size:.75rem;background:var(--soft);color:var(--brand);padding:2px 9px;border-radius:99px;font-weight:700}
+  .tag.done{background:#e0f6ec;color:var(--ok)}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+  .lesson ul{padding-left:20px}
+  .tip{background:#fff8e1;border-left:4px solid #f2b40c;padding:10px 14px;border-radius:6px;margin:14px 0}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:11px 14px;border-radius:9px;margin:8px 0;font:inherit;cursor:pointer}
+  .opt:hover{border-color:var(--brand)}
+  .opt.right{background:#e0f6ec;border-color:var(--ok)}
+  .opt.wrong{background:#fde8e8;border-color:var(--bad)}
+  .fb{margin-top:8px;font-size:.92rem;color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pwd input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:8px 0}
+  .meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+  .meter>i{display:block;height:100%;width:0;transition:all .3s}
+  .checks li{list-style:none;margin:3px 0;color:var(--muted)}
+  .checks li.ok{color:var(--ok);font-weight:600}
+  .checks{padding-left:0}
+  .phish{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fafbff;margin:10px 0;font-size:.93rem}
+  .phish b{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem}
+  .cert{text-align:center;border:3px double var(--brand);border-radius:14px;padding:34px 18px;background:#fff}
+  .cert h2{font-size:1.6rem;color:var(--brand)}
+  .cert .name{font-size:1.5rem;font-weight:700;margin:10px 0}
+  input.nm{padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;min-width:220px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+  @media print{header,nav,.noprint,footer{display:none}section{display:none}#certificate{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">DigiSkills<span>Digital Literacy Training Application</span></div>
+    <div class="overall">
+      <div class="bar"><i id="overallBar"></i></div>
+      <small id="overallTxt">0% complete</small>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="wrap" id="nav">
+    <button data-t="home" class="active">🏠 Home</button>
+    <button data-t="modules">📚 Modules</button>
+    <button data-t="tools">🛠 Practice Lab</button>
+    <button data-t="quiz">📝 Final Quiz</button>
+    <button data-t="certificate">🎓 Certificate</button>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h1>Welcome to DigiSkills 👋</h1>
+  <p class="lead">Learn the everyday digital skills you need to stay connected, safe and confident online. Short lessons, hands-on practice and a certificate when you finish.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">⏱</div><h3>Learn at your pace</h3><p>Six short modules, about 10 minutes each. Progress is saved on this device.</p></div>
+    <div class="card"><div class="ico">🧪</div><h3>Practice, don't just read</h3><p>Try the password checker and spot the phishing message in the Practice Lab.</p></div>
+    <div class="card"><div class="ico">🎓</div><h3>Earn a certificate</h3><p>Pass the final quiz with 70% or more to unlock your printable certificate.</p></div>
+  </div>
+  <div class="row"><button class="btn" onclick="show('modules')">Start learning →</button></div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <h1>Learning Modules</h1>
+  <p class="lead">Complete each module and mark it done to track your progress.</p>
+  <div class="grid" id="modGrid"></div>
+  <div id="lessonView"></div>
+</section>
+
+<!-- PRACTICE LAB -->
+<section id="tools">
+  <h1>Practice Lab</h1>
+  <p class="lead">Hands-on exercises. Nothing you type here leaves your device.</p>
+
+  <div class="lesson pwd">
+    <h2>🔐 Password Strength Checker</h2>
+    <p>Type a sample password (don't use a real one) to see how strong it is.</p>
+    <input type="text" id="pw" placeholder="Try: Tr33!House-Moon42" autocomplete="off">
+    <div class="meter"><i id="pwBar"></i></div>
+    <p id="pwLabel" style="font-weight:700;margin:8px 0"></p>
+    <ul class="checks" id="pwChecks">
+      <li data-k="len">At least 12 characters</li>
+      <li data-k="up">Uppercase letter</li>
+      <li data-k="lo">Lowercase letter</li>
+      <li data-k="num">A number</li>
+      <li data-k="sym">A symbol (! @ # …)</li>
+    </ul>
+    <div class="tip">💡 A long passphrase of random words (like <i>"purple-tiger-bakes-bread"</i>) is easier to remember and harder to crack.</div>
+  </div>
+
+  <div class="lesson">
+    <h2>🎣 Spot the Phishing Message</h2>
+    <p>Which of these messages is a scam?</p>
+    <div id="phishBox"></div>
+  </div>
+
+  <div class="lesson">
+    <h2>⌨️ Handy Keyboard Shortcuts</h2>
+    <table>
+      <tr><th>Action</th><th>Windows / Linux</th><th>Mac</th></tr>
+      <tr><td>Copy</td><td>Ctrl + C</td><td>⌘ + C</td></tr>
+      <tr><td>Paste</td><td>Ctrl + V</td><td>⌘ + V</td></tr>
+      <tr><td>Undo</td><td>Ctrl + Z</td><td>⌘ + Z</td></tr>
+      <tr><td>Find on page</td><td>Ctrl + F</td><td>⌘ + F</td></tr>
+      <tr><td>New browser tab</td><td>Ctrl + T</td><td>⌘ + T</td></tr>
+      <tr><td>Screenshot</td><td>Win + Shift + S</td><td>⌘ + Shift + 4</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h1>Final Quiz</h1>
+  <p class="lead">Answer all questions. You need 70% to earn your certificate.</p>
+  <div id="quizBox"></div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="certificate">
+  <h1>Your Certificate</h1>
+  <div id="certLocked" class="lesson">
+    <p>🔒 Pass the Final Quiz (70%+) to unlock your certificate.</p>
+    <button class="btn" onclick="show('quiz')">Go to quiz</button>
+  </div>
+  <div id="certUnlocked" style="display:none">
+    <div class="row noprint" style="margin-bottom:14px">
+      <input class="nm" id="certName" placeholder="Enter your full name">
+      <button class="btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+    </div>
+    <div class="cert">
+      <h2>Certificate of Completion</h2>
+      <p>This is to certify that</p>
+      <div class="name" id="certNameOut">Your Name</div>
+      <p>has successfully completed the<br><b>Digital Literacy Training Program</b><br>with a quiz score of <b id="certScore"></b></p>
+      <p id="certDate" style="color:var(--muted)"></p>
+    </div>
+  </div>
+</section>
+
+</div></main>
+<footer>DigiSkills · Digital Literacy Training · Progress is stored locally in your browser</footer>
+
+<script>
+const MODULES = [
+  {id:"basics",ico:"💻",title:"Computer & Device Basics",desc:"Hardware, software, files and folders.",
+   body:`<h2>Computer & Device Basics</h2>
+   <p>A device has <b>hardware</b> (the parts you can touch) and <b>software</b> (programs and apps).</p>
+   <ul><li><b>Operating system</b> – Windows, macOS, Android or iOS runs your device.</li>
+   <li><b>Files & folders</b> – Files hold your work; folders keep them organised.</li>
+   <li><b>Updates</b> – Install them regularly; they fix bugs and security holes.</li>
+   <li><b>Backups</b> – Keep a copy of important files on a cloud service or external drive.</li></ul>
+   <div class="tip">💡 Give files clear names, like <i>Rent-Receipt-Nov-2026.pdf</i>, not <i>scan0012.pdf</i>.</div>`},
+  {id:"internet",ico:"🌐",title:"Using the Internet & Browsers",desc:"Browsing, searching and spotting reliable sources.",
+   body:`<h2>Using the Internet & Browsers</h2>
+   <ul><li>A <b>browser</b> (Chrome, Edge, Safari, Firefox) is the app you use to visit websites.</li>
+   <li>The <b>address bar</b> shows the site you're on. Look for the padlock and <b>https://</b>.</li>
+   <li><b>Searching</b>: use specific keywords, and use quotes for exact phrases.</li>
+   <li><b>Judge sources</b>: Who wrote it? When? Do other trusted sites agree?</li></ul>
+   <div class="tip">💡 Ads can appear at the top of search results. Check the label before clicking.</div>`},
+  {id:"email",ico:"✉️",title:"Email & Online Communication",desc:"Writing, attachments and good etiquette.",
+   body:`<h2>Email & Online Communication</h2>
+   <ul><li>Use a clear <b>subject line</b> that tells the reader what the email is about.</li>
+   <li><b>To</b> = main recipients, <b>Cc</b> = for information, <b>Bcc</b> = hidden recipients.</li>
+   <li>Open attachments only from people you trust and expect.</li>
+   <li>Be polite and brief. Avoid ALL CAPS, which reads as shouting.</li>
+   <li>Video calls: mute when not speaking and check your camera background.</li></ul>`},
+  {id:"security",ico:"🛡",title:"Online Safety & Security",desc:"Passwords, 2-step verification and phishing.",
+   body:`<h2>Online Safety & Security</h2>
+   <ul><li><b>Strong passwords</b>: long, unique for every account. Use a password manager.</li>
+   <li><b>Two-step verification (2FA)</b>: a second code protects you even if a password leaks.</li>
+   <li><b>Phishing</b>: fake messages that pressure you to click a link or share details. Warning signs are urgency, spelling errors, odd sender addresses and requests for OTPs or PINs.</li>
+   <li><b>Never share</b> OTPs, PINs or passwords with anyone, including "bank staff".</li>
+   <li>Avoid banking on public Wi-Fi.</li></ul>
+   <div class="tip">⚠️ If a message feels urgent, stop. Contact the company using the number on its official website.</div>`},
+  {id:"social",ico:"📱",title:"Social Media & Digital Footprint",desc:"Privacy settings and responsible posting.",
+   body:`<h2>Social Media & Digital Footprint</h2>
+   <ul><li>Everything you post can leave a lasting <b>digital footprint</b>.</li>
+   <li>Review your <b>privacy settings</b> and choose who can see your posts.</li>
+   <li>Don't post your address, travel dates or ID documents.</li>
+   <li>Check news before sharing. Misinformation spreads fast.</li>
+   <li>Report and block harassment. You don't have to put up with it.</li></ul>`},
+  {id:"services",ico:"🏛",title:"Digital Services & Online Payments",desc:"E-governance, UPI, shopping and forms.",
+   body:`<h2>Digital Services & Online Payments</h2>
+   <ul><li>Use <b>official government portals</b> for services, and check the web address carefully.</li>
+   <li><b>UPI / mobile payments</b>: you only enter your PIN to <i>send</i> money, never to receive it.</li>
+   <li><b>Online shopping</b>: buy from trusted sellers, read reviews and keep order receipts.</li>
+   <li>Use <b>cloud storage</b> and <b>DigiLocker-style</b> apps to keep documents handy and safe.</li>
+   <li>Check your bank statements regularly and report unknown transactions at once.</li></ul>`}
+];
+
+const QUIZ = [
+  {q:"Which web address is the safest sign for a login page?",o:["http://bank-login.example","https://www.yourbank.example","www.yourbank.example.verify-now.biz","bit.ly/bank123"],a:1,e:"https:// plus the real domain name is the safest sign. Watch for extra words after the real domain."},
+  {q:"What makes a password strong?",o:["Your birthday","The word 'password1'","Long, unique and hard to guess","Same one everywhere"],a:2,e:"Long and unique passwords, ideally from a password manager, resist guessing and reuse attacks."},
+  {q:"Someone calls claiming to be from your bank and asks for your OTP. You should:",o:["Share it quickly","Hang up and call the bank's official number","Share half of it","Send it by SMS"],a:1,e:"Banks never ask for OTPs. Hang up and call the official number."},
+  {q:"What does two-step verification (2FA) add?",o:["Faster internet","A second proof of identity","More storage","Free apps"],a:1,e:"2FA adds a second check, so a stolen password alone isn't enough."},
+  {q:"In UPI, when do you enter your PIN?",o:["To receive money","To send money","To check news","Never"],a:1,e:"You enter the PIN only to send money. If someone asks you to enter it to 'receive', it's a scam."},
+  {q:"Which keyboard shortcut copies selected text on Windows?",o:["Ctrl + V","Ctrl + C","Ctrl + Z","Ctrl + P"],a:1,e:"Ctrl + C copies and Ctrl + V pastes."},
+  {q:"Which is a common phishing warning sign?",o:["Message from a known friend","Calm tone and no links","Urgent threat to close your account","Correct spelling"],a:2,e:"Urgency and threats are designed to make you act before thinking."},
+  {q:"Why should you install software updates?",o:["They remove your files","They fix bugs and security holes","They slow the device","They aren't needed"],a:1,e:"Updates patch known security problems and improve stability."},
+  {q:"Which info is best NOT to post publicly?",o:["A favourite book","Your home address and travel dates","A recipe","A photo of a sunset"],a:1,e:"Address and travel plans can be misused by strangers."},
+  {q:"Bcc in an email is used to:",o:["Hide other recipients from each other","Attach a file","Mark as urgent","Delete the email"],a:0,e:"Bcc recipients are hidden from the other recipients."}
+];
+
+const PHISH = [
+  {from:"alerts@secure-bank-verify.co",text:"URGENT: Your account will be BLOCKED in 2 hours. Click here and enter your card PIN and OTP to keep it active.",scam:true,why:"Urgency, a suspicious sender domain and a request for PIN and OTP are all red flags."},
+  {from:"no-reply@yourbank.example",text:"Your statement for October is ready. Log in to the official app or website to view it. We will never ask for your PIN or OTP.",scam:false,why:"No pressure, no link asking for secrets, and it tells you to use the official app."},
+  {from:"prize@lucky-winner-claim.biz",text:"Congratulations! You won ₹50,00,000. Pay a ₹2,000 processing fee to claim.",scam:true,why:"Real prizes never ask you to pay a fee first."}
+];
+
+const $ = s => document.querySelector(s);
+let state = {done:{}, score:null, name:""};
+try{ const s = localStorage.getItem("digiskills"); if(s) state = Object.assign(state, JSON.parse(s)); }catch(e){}
+function save(){ try{ localStorage.setItem("digiskills", JSON.stringify(state)); }catch(e){} }
+
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("active", s.id===id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active", b.dataset.t===id));
+  if(id==="certificate") renderCert();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+function progress(){
+  const n = MODULES.filter(m=>state.done[m.id]).length;
+  const pct = Math.round(n/MODULES.length*100);
+  $("#overallBar").style.width = pct+"%";
+  $("#overallTxt").textContent = pct+"% complete ("+n+" of "+MODULES.length+" modules)";
+}
+
+function renderModules(){
+  $("#modGrid").innerHTML = MODULES.map((m,i)=>`
+    <div class="card">
+      <div class="ico">${m.ico}</div>
+      <span class="tag ${state.done[m.id]?'done':''}">${state.done[m.id]?'✓ Completed':'Module '+(i+1)}</span>
+      <h3>${m.title}</h3><p>${m.desc}</p>
+      <div class="mini"><i style="width:${state.done[m.id]?100:0}%"></i></div>
+      <button class="btn" onclick="openLesson('${m.id}')">${state.done[m.id]?'Review':'Start'}</button>
+    </div>`).join("");
+  progress();
+}
+
+function openLesson(id){
+  const m = MODULES.find(x=>x.id===id), idx = MODULES.indexOf(m);
+  $("#lessonView").innerHTML = `<div class="lesson" id="lessonCard">${m.body}
+    <div class="row">
+      <button class="btn ghost" onclick="closeLesson()">← Back</button>
+      <button class="btn" onclick="complete('${id}')">${state.done[id]?'Completed ✓':'Mark as complete'}</button>
+      ${idx<MODULES.length-1?`<button class="btn ghost" onclick="openLesson('${MODULES[idx+1].id}')">Next module →</button>`:''}
+    </div></div>`;
+  $("#lessonCard").scrollIntoView({behavior:"smooth"});
+}
+function closeLesson(){ $("#lessonView").innerHTML=""; }
+function complete(id){ state.done[id]=true; save(); renderModules(); openLesson(id); }
+
+/* Password checker */
+$("#pw").addEventListener("input", e=>{
+  const v = e.target.value;
+  const t = {len:v.length>=12, up:/[A-Z]/.test(v), lo:/[a-z]/.test(v), num:/\d/.test(v), sym:/[^A-Za-z0-9]/.test(v)};
+  let score = Object.values(t).filter(Boolean).length;
+  document.querySelectorAll("#pwChecks li").forEach(li=>li.classList.toggle("ok", t[li.dataset.k]));
+  const bar=$("#pwBar"), lab=$("#pwLabel");
+  if(!v){bar.style.width="0";lab.textContent="";return;}
+  const levels=[["Very weak","#d64545"],["Very weak","#d64545"],["Weak","#e8833a"],["Fair","#f2b40c"],["Good","#7ac143"],["Strong","#1f9d63"]];
+  bar.style.width=(score/5*100)+"%"; bar.style.background=levels[score][1];
+  lab.textContent=levels[score][0]; lab.style.color=levels[score][1];
+});
+
+/* Phishing */
+function renderPhish(){
+  $("#phishBox").innerHTML = PHISH.map((p,i)=>`
+    <div class="phish"><b>From: ${p.from}</b>${p.text}
+      <div class="row">
+        <button class="btn ghost" onclick="phish(${i},true)">🚩 Scam</button>
+        <button class="btn ghost" onclick="phish(${i},false)">✅ Safe</button>
+      </div><div class="fb" id="pf${i}"></div></div>`).join("");
+}
+function phish(i,guess){
+  const p=PHISH[i], ok = guess===p.scam;
+  const el=$("#pf"+i);
+  el.innerHTML = (ok?"✅ Correct! ":"❌ Not quite. ")+"This is "+(p.scam?"a scam":"legitimate")+". "+p.why;
+  el.style.color = ok?"var(--ok)":"var(--bad)";
+}
+
+/* Quiz */
+let answers = {};
+function renderQuiz(){
+  answers = {};
+  $("#quizBox").innerHTML = QUIZ.map((q,i)=>`
+    <div class="lesson"><b>${i+1}. ${q.q}</b>
+      ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join("")}
+      <div class="fb" id="qf${i}"></div></div>`).join("") +
+    `<div class="row"><button class="btn" id="submitQ">Submit quiz</button></div><div id="qResult"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const q=+b.dataset.q; if($("#qResult").dataset.done) return;
+    answers[q]=+b.dataset.o;
+    document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.style.outline="");
+    b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("right"));
+    b.classList.add("right"); b.classList.remove("wrong");
+    b.style.background="var(--soft)"; b.style.borderColor="var(--brand)";
+    b.parentElement.querySelectorAll(".opt").forEach(x=>{ if(x!==b){x.style.background="";x.style.borderColor="";} });
+    b.classList.remove("right");
+  });
+  $("#submitQ").onclick = submitQuiz;
+}
+function submitQuiz(){
+  if(Object.keys(answers).length<QUIZ.length){ $("#qResult").innerHTML='<div class="tip">Please answer all questions before submitting.</div>'; return; }
+  let correct=0;
+  QUIZ.forEach((q,i)=>{
+    const opts=document.querySelectorAll(`.opt[data-q="${i}"]`);
+    opts.forEach((b,j)=>{ b.style.background="";b.style.borderColor="";
+      if(j===q.a) b.classList.add("right");
+      else if(j===answers[i]) b.classList.add("wrong"); });
+    if(answers[i]===q.a) correct++;
+    $("#qf"+i).textContent = (answers[i]===q.a?"✅ ":"❌ ")+q.e;
+  });
+  const pct=Math.round(correct/QUIZ.length*100), pass=pct>=70;
+  if(pass){ state.score = Math.max(state.score||0, pct); save(); }
+  const r=$("#qResult"); r.dataset.done="1";
+  r.innerHTML = `<div class="lesson"><h2>${pass?'🎉 You passed!':'Keep practicing'}</h2>
+    <p>You scored <b>${correct}/${QUIZ.length} (${pct}%)</b>. ${pass?'Your certificate is unlocked.':'You need 70% to pass. Review the modules and try again.'}</p>
+    <div class="row">${pass?'<button class="btn" onclick="show(\'certificate\')">View certificate</button>':''}
+    <button class="btn ghost" onclick="renderQuiz();window.scrollTo(0,0)">Retake quiz</button></div></div>`;
+  r.scrollIntoView({behavior:"smooth"});
+}
+
+/* Certificate */
+function renderCert(){
+  const ok = state.score!==null;
+  $("#certLocked").style.display = ok?"none":"block";
+  $("#certUnlocked").style.display = ok?"block":"none";
+  if(!ok) return;
+  $("#certName").value = state.name||"";
+  $("#certNameOut").textContent = state.name||"Your Name";
+  $("#certScore").textContent = state.score+"%";
+  $("#certDate").textContent = "Issued on "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+}
+$("#certName").addEventListener("input",e=>{
+  state.name=e.target.value.trim(); save();
+  $("#certNameOut").textContent = state.name||"Your Name";
+});
+
+renderModules(); renderPhish(); renderQuiz();
+</script>
+</body>
+</html>
